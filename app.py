@@ -13,6 +13,7 @@ st.set_page_config(page_title="Customer Insights Agent", layout="centered")
 # Header with title
 st.title("Customer Insights Agent")
 st.caption("Upload a CSV of customer feedback. I'll extract top priority pain points, and send you a summary.")
+st.caption("[Ensure the CSV has a column named 'text' containing the text data.]")
 
 st.divider()
 
