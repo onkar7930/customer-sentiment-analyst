@@ -6,20 +6,31 @@ import matplotlib.pyplot as plt
 
 from pipeline import analyze_feedback, auto_k
 
+WEBHOOK_URL = "https://ongupta.app.n8n.cloud/webhook/d0cc914a-1c7d-465c-92eb-a3adf7887bf6"
+
 st.set_page_config(page_title="Customer Insights MVP", layout="wide")
 
 st.title("Customer Insights — MVP")
 st.caption("Upload a CSV of customer feedback. We'll cluster themes, estimate sentiment, and summarize.")
 
 with st.sidebar:
+    report_title = st.text_input("Enter report title")
+    to_email = st.text_input("Enter your email to receive results")
     st.header("Upload")
     f = st.file_uploader("CSV file", type=["csv"])
-    k_override = st.number_input("Number of themes (k)", min_value=6, max_value=14, value=6, step=1, help="0 = auto")
+    k_override = st.number_input("Number of themes (k)", min_value=3, max_value=14, value=4, step=1, help="0 = auto")
     run_btn = st.button("Analyze")
 
 if run_btn and not f:
     st.warning("Please upload a CSV to analyze.")
     st.stop()
+
+if run_btn and not to_email:
+    st.warning("Please enter your email to receive results.")
+    st.stop()
+
+if run_btn and not report_title:
+    report_title = "Customer Insights Report"
 
 if f:
     df = pd.read_csv(f)
@@ -54,3 +65,16 @@ if f:
 
         st.download_button("Download theme summary (CSV)", data=to_csv_bytes(summary), file_name="insights_summary.csv")
         st.download_button("Download processed feedback (CSV)", data=to_csv_bytes(processed), file_name="insights_processed.csv")
+
+        #Send summary to webhook
+        try:
+            import requests
+            payload = {
+                "num_rows": len(summary),
+                "summary": str(summary),
+                "to_email": to_email,
+                "report_title": report_title
+            }
+            requests.post(WEBHOOK_URL, json=payload, timeout=30)
+        except Exception as e:
+            st.error(f"Error sending webhook: {e}")
