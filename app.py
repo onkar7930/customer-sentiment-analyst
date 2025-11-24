@@ -25,7 +25,7 @@ with col2:
     to_email = st.text_input("Enter your email to receive results")
     st.subheader("Upload")
     f = st.file_uploader("CSV file", type=["csv"])
-    k_override = st.number_input("Number of themes (k)", min_value=3, max_value=14, value=4, step=1, help="0 = auto")
+    k_override = 5#st.number_input("Number of themes (k)", min_value=3, max_value=14, value=4, step=1, help="0 = auto")
     run_btn = st.button("Analyze", use_container_width=True)
 
 if run_btn and not f:
