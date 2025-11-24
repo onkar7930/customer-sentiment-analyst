@@ -8,11 +8,11 @@ from pipeline import analyze_feedback, auto_k
 
 WEBHOOK_URL = "https://ongupta.app.n8n.cloud/webhook/d0cc914a-1c7d-465c-92eb-a3adf7887bf6"
 
-st.set_page_config(page_title="Customer Insights MVP", layout="centered")
+st.set_page_config(page_title="Customer Insights Agent", layout="centered")
 
 # Header with title
-st.title("Customer Insights — MVP")
-st.caption("Upload a CSV of customer feedback. We'll cluster themes, estimate sentiment, and summarize.")
+st.title("Customer Insights Agent")
+st.caption("Upload a CSV of customer feedback. I'll extract top priority pain points, and send you a summary.")
 
 st.divider()
 
@@ -49,7 +49,7 @@ if f:
             summary, processed = analyze_feedback(df, k=k)
 
         # Show success message about email delivery
-        st.success(f"Analysis complete! Your report will be sent to **{to_email}** shortly.")
+        st.success(f"Analysis started! Your report will be sent to **{to_email}** shortly.")
         st.info("Please check your inbox (and spam folder) for the detailed report.")
 
         # --- Results display commented out ---
